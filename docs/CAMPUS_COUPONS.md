@@ -6,10 +6,10 @@
 
 ```sh
 python3 scripts/run.py -m fairjob_ranker.simulation.campus_run \
-  --out runs/campus-coupons-v1 --report reports/campus-coupons-v1
+  --out runs/campus-coupons-reproduction --report reports/campus-coupons-reproduction
 ```
 
-기존 출력이 있으면 중단한다. 재실행 시 새로운 출력·보고서 경로를 사용한다. 별도 uvicorn 자식 프로세스가 loopback 포트를 열므로 제한된 실행 환경에서는 로컬 소켓 권한이 필요할 수 있다. 종료 시 소유한 서버만 정지한다.
+예제는 공개 집계가 있는 `reports/campus-coupons-v1/`와 분리된 재현 경로를 사용한다. `--out` 디렉터리가 이미 있으면 중단하지만, 분석 단계는 기존 `--report` 내용을 덮어쓸 수 있다. 재실행 시 새로운 출력·보고서 경로를 사용한다. 별도 uvicorn 자식 프로세스가 loopback 포트를 열므로 제한된 실행 환경에서는 로컬 소켓 권한이 필요할 수 있다. 종료 시 소유한 서버만 정지한다.
 
 기존 `Store`, 사용자 고정 배정, 요청 피처 스냅샷, 클릭 귀속 검증을 재사용한다. 추가한 `/events/coupon`은 클릭한 광고에만 쿠폰 사용을 귀속하고 재전송을 중복 제거한다. 피드백이 아예 없으면 무사용으로 집계하지 않는다. 24시간 관측 창은 가상 시간을 가속해 즉시 닫고, `virtual_redemption_delay_minutes`와 실제 서버 수신 시각을 분리한다. 실제 24시간 관측을 수행했다고 주장하지 않는다.
 
@@ -19,7 +19,7 @@ python3 scripts/run.py -m fairjob_ranker.simulation.campus_run \
 
 ```sh
 python3 scripts/run.py -m fairjob_ranker.simulation.campus_analysis \
-  --run runs/campus-coupons-v1 --report reports/campus-coupons-v1
+  --run runs/campus-coupons-reproduction --report reports/campus-coupons-reproduction
 python3 scripts/run.py -m pytest tests/test_campus_coupons.py -q
 ```
 

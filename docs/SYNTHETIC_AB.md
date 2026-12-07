@@ -27,11 +27,11 @@ FairJob의 익명 피처와 EB-NeRD의 뉴스 이력 모델을 가상의 카페�
 ```sh
 python3 scripts/run.py -m fairjob_ranker.simulation.runner \
   --config configs/simulation_ab.json \
-  --out runs/synthetic-ab-v1 \
-  --report reports/synthetic-ab-v1
+  --out runs/synthetic-ab-reproduction \
+  --report reports/synthetic-ab-reproduction
 ```
 
-출력 디렉터리가 이미 있으면 중단한다. 재실행할 때는 새로운 `--out`과 `--report` 경로를 지정해 이전 증거를 보존한다. 실행 중 결과를 보고 모집단이나 모델을 바꾸지 않는다.
+예제는 공개 집계가 있는 `reports/synthetic-ab-v1/`와 분리된 재현 경로를 사용한다. `--out` 디렉터리가 이미 있으면 중단하지만, 분석 단계는 기존 `--report` 내용을 덮어쓸 수 있다. 재실행할 때는 새로운 `--out`과 `--report` 경로를 지정해 이전 증거를 보존한다. 실행 중 결과를 보고 모집단이나 모델을 바꾸지 않는다.
 
 실행 순서:
 
@@ -45,7 +45,7 @@ python3 scripts/run.py -m fairjob_ranker.simulation.runner \
 API만 다시 실행하려면 다음과 같이 준비된 run 디렉터리를 지정한다. 로컬 실험용 API이며 인증된 공개 서비스가 아니다.
 
 ```sh
-SYNTHETIC_AB_RUN="$PWD/runs/synthetic-ab-v1" \
+SYNTHETIC_AB_RUN="$PWD/runs/synthetic-ab-reproduction" \
   python3 scripts/run.py -m uvicorn fairjob_ranker.simulation.service:app_factory \
   --factory --host 127.0.0.1 --port 8099
 ```
@@ -93,7 +93,7 @@ SQLite의 트랜잭션·유일성 제약·foreign key·WAL·FULL 동기화를 �
 
 ```sh
 python3 scripts/run.py -m fairjob_ranker.simulation.analysis \
-  --run runs/synthetic-ab-v1 --report reports/synthetic-ab-v1
+  --run runs/synthetic-ab-reproduction --report reports/synthetic-ab-reproduction
 ```
 
 `runs/`에는 프로필, 동결 설계, 모델, SQLite 원본, 클라이언트 JSONL, Prometheus 기록, 실행 영수증이 남는다. `reports/`에는 집계 JSON과 설명을 저장한다. 원본 `runs/`는 기존 `.gitignore`에 따라 Git에서 제외된다. 실험 종료 후 서버는 정지한다.

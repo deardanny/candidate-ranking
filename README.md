@@ -51,8 +51,10 @@ A separate, runnable experiment connects **3,000 simulated users → HTTP rankin
 
 ```bash
 python3 scripts/run.py -m fairjob_ranker.simulation.runner \
-  --out runs/synthetic-ab-v1 --report reports/synthetic-ab-v1
+  --out runs/synthetic-ab-reproduction --report reports/synthetic-ab-reproduction
 ```
+
+Run this from the repository root after the [environment setup](#inspect-the-project-without-downloading-data). Use new `--out` and `--report` directories for each run to preserve the published evidence; the analysis step can overwrite an existing report directory.
 
 Each user has eight visits per condition. Assignment is stable by user, request and feedback retries are idempotent, and missing feedback blocks effect estimation. The service reuses the request-snapshot and closed-feedback validation contracts. The run uses a seeded behavioral simulator, **zero LLM respondent calls and zero human participants**. These are new synthetic-world policies; the experiment does not establish an online CTR gain for the FairJob or EB-NeRD models.
 
