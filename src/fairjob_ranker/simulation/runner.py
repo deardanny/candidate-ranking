@@ -193,6 +193,8 @@ def main():
     parser.add_argument('--out', type=Path, default=ROOT/'runs/synthetic-ab-v1')
     parser.add_argument('--report', type=Path, default=ROOT/'reports/synthetic-ab-v1')
     args = parser.parse_args()
+    if args.report.exists() or args.report.is_symlink():
+        parser.error(f'Report path already exists: {args.report}; choose a new --report path')
     config = prepare(args.config, args.out)
     with server(args.out) as url:
         print('HTTP serving ready; starting fixed-horizon experiments', flush=True)

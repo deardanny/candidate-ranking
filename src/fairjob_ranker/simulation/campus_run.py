@@ -165,6 +165,8 @@ def main():
     parser.add_argument('--out', type=Path, default=ROOT/'runs/campus-coupons-v1')
     parser.add_argument('--report', type=Path, default=ROOT/'reports/campus-coupons-v1')
     args = parser.parse_args()
+    if args.report.exists() or args.report.is_symlink():
+        parser.error(f'Report path already exists: {args.report}; choose a new --report path')
     cfg = prepare(args.config, args.out)
     with server(args.out) as url:
         asyncio.run(drive(args.out, url, cfg))

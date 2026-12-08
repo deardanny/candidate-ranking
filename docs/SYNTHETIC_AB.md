@@ -31,7 +31,7 @@ python3 scripts/run.py -m fairjob_ranker.simulation.runner \
   --report reports/synthetic-ab-reproduction
 ```
 
-예제는 공개 집계가 있는 `reports/synthetic-ab-v1/`와 분리된 재현 경로를 사용한다. `--out` 디렉터리가 이미 있으면 중단하지만, 분석 단계는 기존 `--report` 내용을 덮어쓸 수 있다. 재실행할 때는 새로운 `--out`과 `--report` 경로를 지정해 이전 증거를 보존한다. 실행 중 결과를 보고 모집단이나 모델을 바꾸지 않는다.
+예제는 공개 집계가 있는 `reports/synthetic-ab-v1/`와 분리된 재현 경로를 사용한다. 실행기는 기존 `--report` 경로를 학습 전에 거부하며, 기존 `--out` 디렉터리도 재사용하지 않는다. 아래의 별도 재분석 명령은 지정한 보고서를 갱신할 수 있다. 재실행할 때는 새로운 `--out`과 `--report` 경로를 지정해 이전 증거를 보존한다. 실행 중 결과를 보고 모집단이나 모델을 바꾸지 않는다.
 
 실행 순서:
 
