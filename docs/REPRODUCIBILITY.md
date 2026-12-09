@@ -10,7 +10,7 @@ python3.12 -m venv .venv
 python3 scripts/run.py -m pytest -q
 ```
 
-`scripts/run.py` uses the project virtual environment and, on macOS, makes scikit-learn's bundled OpenMP library visible to LightGBM in the child process. On Linux, install the platform OpenMP runtime if LightGBM reports a missing library. The repository's 131 tests use synthetic fixtures and do not require source datasets.
+`scripts/run.py` uses the project virtual environment and, on macOS, makes scikit-learn's bundled OpenMP library visible to LightGBM in the child process. On Linux, install the platform OpenMP runtime if LightGBM reports a missing library. The test suite uses synthetic fixtures and does not require source datasets. See the [recorded validation scopes](#publication-checks) below.
 
 ## Rebuild the published figures
 
@@ -78,4 +78,14 @@ The newest response model is not wired into that API. Do not interpret the snaps
 
 ## Publication checks
 
-Before release, the repository's synthetic test suite was rerun locally: **131 passed**, with two dependency deprecation/type-hint warnings. Figures were regenerated and checked against the frozen aggregate values. Public packaging excludes raw/derived user records, model bundles, local service state, neighboring projects and credentials.
+Test counts apply to a particular revision and scope:
+
+| Revision | Recorded result | Scope |
+|:--|:--|:--|
+| [Initial publication](https://github.com/deardanny/candidate-ranking/blob/b8927ca62bfc09defb1faf40af4b91fba847ba0e/README.md) | 131 passed | Full synthetic suite reported at initial publication; two dependency deprecation/type-hint warnings |
+| [Simulation publication](https://github.com/deardanny/candidate-ranking/blob/7ad0d600681e9b51f58d966a780a53173164f16b/README.md) | 152 passed | Full synthetic suite reported when the click and coupon laboratories were published |
+| [CLI report-path guard](https://github.com/deardanny/candidate-ranking/commit/792e1e291b72a50628c55ac9afeacdbe9d5ce312) | 12 passed | Only `tests/test_simulation_runner_cli.py`; the full suite was not rerun for this change |
+
+Use the full-suite command above for a fresh result on your current checkout. The targeted CLI checks cover existing report paths and fresh paths without starting model training or HTTP serving. Historical run counts are not added together.
+
+At initial publication, figures were regenerated and checked against the frozen aggregate values. Public packaging excludes raw/derived user records, model bundles, local service state, neighboring projects and credentials.

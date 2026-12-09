@@ -100,7 +100,7 @@ python3.12 -m venv .venv
 python3 scripts/run.py -m pytest -q
 ```
 
-**Latest local validation:** 152 tests passed. The tests exercise synthetic inputs and do not require the licensed datasets. Dependency versions are pinned in `pyproject.toml` and the `requirements-*.lock` files.
+See the [recorded validation runs and their scopes](docs/REPRODUCIBILITY.md#publication-checks). Run the command above to validate your current checkout. The tests exercise synthetic inputs and do not require the licensed datasets. Dependency versions are pinned in `pyproject.toml` and the `requirements-*.lock` files.
 
 To regenerate the research figures from the published aggregate reports:
 
