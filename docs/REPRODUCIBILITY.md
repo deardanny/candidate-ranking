@@ -63,12 +63,14 @@ The detailed [experiment protocol](../reports/ebnerd-top1-feedback/protocol.json
 
 ## Local serving
 
-Serving commands require locally generated model bundles and a Redis installation. They are not a dataset-free demo.
+Serving requires a locally generated model bundle (by default `models/pytorch-v1`) and Redis. The first command below uses `curl`, a C compiler and `make` to build Redis under `.tools/`. Skip it if `redis-server` is already on your `PATH`.
 
 ```bash
 python3 scripts/setup_local_redis.py
 python3 scripts/run.py scripts/serve_local.py
 ```
+
+If the Redis download is interrupted, rerun the setup command. It caches only verified downloads. If an existing `.tools/redis-7.2.12.tar.gz` fails verification, move it aside before retrying. The script leaves that file untouched.
 
 The FairJob service exposes `/rank` and `/docs` on localhost. `compose.yaml` provides the original CPU API/Redis setup; `Dockerfile` describes the container environment. Model directories are mounted read-only.
 
