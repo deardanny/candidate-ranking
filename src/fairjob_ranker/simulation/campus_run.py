@@ -15,6 +15,7 @@ import httpx
 import numpy as np
 
 from ..io import sha256, write_json
+from .cli import check_report_path
 from .world import canonical
 from .campus_world import offers, people, visit, respond, train, Policies
 
@@ -165,8 +166,7 @@ def main():
     parser.add_argument('--out', type=Path, default=ROOT/'runs/campus-coupons-v1')
     parser.add_argument('--report', type=Path, default=ROOT/'reports/campus-coupons-v1')
     args = parser.parse_args()
-    if args.report.exists() or args.report.is_symlink():
-        parser.error(f'Report path already exists: {args.report}; choose a new --report path')
+    check_report_path(parser, args.report)
     cfg = prepare(args.config, args.out)
     with server(args.out) as url:
         asyncio.run(drive(args.out, url, cfg))

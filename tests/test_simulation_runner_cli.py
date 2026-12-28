@@ -47,6 +47,33 @@ def test_existing_report_is_rejected_before_training(cli, tmp_path, monkeypatch,
         assert report.is_symlink()
 
 
+@pytest.mark.parametrize('kind', ['file', 'broken_symlink'])
+def test_invalid_report_parent_is_rejected_before_training(cli, tmp_path, monkeypatch, capsys, kind):
+    parent = tmp_path / 'blocked'
+    if kind == 'file':
+        parent.write_text('keep this file')
+    else:
+        parent.symlink_to(tmp_path / 'missing', target_is_directory=True)
+    report = parent / 'new' / 'report'
+    out = tmp_path / 'new-run'
+    prepare = Mock(side_effect=AssertionError('training must not start'))
+    monkeypatch.setattr(cli, 'prepare', prepare)
+    monkeypatch.setattr(sys, 'argv', ['simulation', '--out', str(out), '--report', str(report)])
+
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+
+    assert error.value.code == 2
+    message = capsys.readouterr().err
+    assert '--report' in message and str(parent) in message
+    prepare.assert_not_called()
+    assert not out.exists()
+    if kind == 'file':
+        assert parent.read_text() == 'keep this file'
+    else:
+        assert parent.is_symlink() and not parent.exists()
+
+
 def test_existing_default_report_is_also_protected(cli, tmp_path, monkeypatch):
     name = 'synthetic-ab-v1' if cli.__name__.endswith('.runner') else 'campus-coupons-v1'
     report = tmp_path / 'reports' / name
@@ -67,13 +94,18 @@ def test_existing_default_report_is_also_protected(cli, tmp_path, monkeypatch):
     assert sentinel.read_text() == 'published results\n'
 
 
-def test_fresh_report_path_reaches_preparation(cli, tmp_path, monkeypatch):
+@pytest.mark.parametrize('linked_parent', [False, True])
+def test_fresh_report_path_reaches_preparation(cli, tmp_path, monkeypatch, linked_parent):
     class PreparationReached(Exception):
         pass
 
     config = tmp_path / 'config.json'
     out = tmp_path / 'new-run'
     report = tmp_path / 'new-parent' / 'report'
+    if linked_parent:
+        target = tmp_path / 'existing-directory'
+        target.mkdir()
+        report.parent.symlink_to(target, target_is_directory=True)
     prepare = Mock(side_effect=PreparationReached)
     monkeypatch.setattr(cli, 'prepare', prepare)
     monkeypatch.setattr(sys, 'argv', [
